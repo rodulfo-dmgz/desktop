@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outil Interactif — CSV Masterclass</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="icon" href="../assets/icons/icon.svg">
+</head>
+<body>
+
+  <div id="nav-container"></div>
+
+  <main class="main-content">
+    <section class="page-hero">
+      <div class="page-hero__inner anim-fade-in-up">
+        <div class="page-hero__breadcrumb">
+          <a href="../index.html"><i data-lucide="home"></i> Accueil</a>
+          <i data-lucide="chevron-right"></i>
+          <span>Outil Interactif</span>
+        </div>
+        <h1 class="page-hero__title">Visualiseur CSV pas à pas</h1>
+        <p class="page-hero__desc">Déposez un fichier .csv ou utilisez un exemple — observez comment le parsing fonctionne étape par étape.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__inner">
+
+        <div class="stepper" id="stepper">
+          <div class="stepper__step active" data-step="1"><i data-lucide="upload"></i> Charger</div>
+          <div class="stepper__connector"></div>
+          <div class="stepper__step" data-step="2"><i data-lucide="file-text"></i> Texte brut</div>
+          <div class="stepper__connector"></div>
+          <div class="stepper__step" data-step="3"><i data-lucide="scissors"></i> Séparation</div>
+          <div class="stepper__connector"></div>
+          <div class="stepper__step" data-step="4"><i data-lucide="table"></i> Tableau</div>
+          <div class="stepper__connector"></div>
+          <div class="stepper__step" data-step="5"><i data-lucide="bar-chart-3"></i> Statistiques</div>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="step1" class="tool-step">
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone__icon"><i data-lucide="folder-open"></i></div>
+            <h3 class="dropzone__title">Déposez votre fichier .csv ici</h3>
+            <p class="dropzone__subtitle">ou cliquez pour sélectionner un fichier</p>
+            <input type="file" accept=".csv,.tsv,.txt" class="dropzone__input" id="fileInput">
+            <span class="dropzone__or">— ou utilisez un exemple —</span>
+            <div class="dropzone__examples">
+              <button class="btn btn--outline btn--sm" onclick="loadExample('contacts')"><i data-lucide="users"></i> Contacts</button>
+              <button class="btn btn--outline btn--sm" onclick="loadExample('produits')"><i data-lucide="shopping-cart"></i> Produits</button>
+              <button class="btn btn--outline btn--sm" onclick="loadExample('agenda')"><i data-lucide="calendar"></i> Agenda</button>
+              <button class="btn btn--outline btn--sm" onclick="loadExample('notes')"><i data-lucide="clipboard-list"></i> Notes</button>
+            </div>
+          </div>
+
+          <!-- Fichiers CSV à télécharger -->
+          <div class="download-samples" style="margin-top: var(--space-8);">
+            <div class="tool-panel">
+              <div class="tool-panel__header">
+                <h4 class="tool-panel__title"><i data-lucide="download"></i> Fichiers CSV exemples à télécharger</h4>
+                <span class="tool-panel__badge">3 fichiers</span>
+              </div>
+              <div class="tool-panel__body">
+                <p style="color: var(--text-secondary); font-size: var(--font-body2-size); margin-bottom: var(--space-4);">Téléchargez ces fichiers CSV, puis glissez-les dans la zone ci-dessus pour les analyser avec l'outil interactif.</p>
+                <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+
+                  <a href="https://drive.google.com/uc?export=download&id=19C3Eq5jNVdCyDclTjK-uZYnnu1lDyPcM" class="download-item" download>
+                    <div class="download-item__icon" style="background: var(--action-primary-subtle); color: var(--action-primary);">
+                      <i data-lucide="users"></i>
+                    </div>
+                    <div class="download-item__info">
+                      <span class="download-item__name">Clients sample</span>
+                      <span class="download-item__desc">Liste de clients avec coordonnées</span>
+                    </div>
+                    <span class="download-item__action"><i data-lucide="download"></i></span>
+                  </a>
+
+                  <a href="https://drive.google.com/uc?export=download&id=1l0GgkVGFIRizjGfFAwZ-vhe9eHrkjj6n" class="download-item" download>
+                    <div class="download-item__icon" style="background: var(--action-cta-soft); color: var(--action-cta);">
+                      <i data-lucide="shopping-cart"></i>
+                    </div>
+                    <div class="download-item__info">
+                      <span class="download-item__name">Produits sample</span>
+                      <span class="download-item__desc">Catalogue produits avec prix et stock</span>
+                    </div>
+                    <span class="download-item__action"><i data-lucide="download"></i></span>
+                  </a>
+
+                  <a href="https://drive.google.com/uc?export=download&id=10QdVA9-AZz9rs3eUMGreLm7o1bg2-c4T" class="download-item" download>
+                    <div class="download-item__icon" style="background: var(--action-secondary-subtle); color: var(--action-secondary);">
+                      <i data-lucide="truck"></i>
+                    </div>
+                    <div class="download-item__info">
+                      <span class="download-item__name">Fournisseurs sample</span>
+                      <span class="download-item__desc">Base fournisseurs avec contacts</span>
+                    </div>
+                    <span class="download-item__action"><i data-lucide="download"></i></span>
+                  </a>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step2" class="tool-step" style="display:none;">
+          <div class="tool-panels">
+            <div class="tool-panel">
+              <div class="tool-panel__header">
+                <h4 class="tool-panel__title"><i data-lucide="file-text"></i> Texte brut</h4>
+                <span class="tool-panel__badge" id="encodingBadge">UTF-8</span>
+              </div>
+              <div class="tool-panel__body" id="rawTextPanel"></div>
+            </div>
+            <div class="tool-panel">
+              <div class="tool-panel__header"><h4 class="tool-panel__title"><i data-lucide="info"></i> Explication</h4></div>
+              <div class="tool-panel__body">
+                <div class="info-box info-box--info">
+                  <span class="info-box__icon"><i data-lucide="lightbulb"></i></span>
+                  <p class="info-box__text">Un fichier CSV n'est que du <strong>texte brut</strong>. Chaque ligne = un enregistrement. La première ligne = les <strong>en-têtes</strong>.</p>
+                </div>
+                <div class="info-box info-box--tip" style="margin-top: var(--space-3);">
+                  <span class="info-box__icon"><i data-lucide="zap"></i></span>
+                  <p class="info-box__text">Les caractères <strong style="color: var(--action-cta);">orange</strong> sont les <strong>séparateurs</strong>. Ils découpent chaque ligne en colonnes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tool-controls">
+            <button class="btn btn--ghost" onclick="goToStep(1)"><i data-lucide="arrow-left"></i> Retour</button>
+            <div class="tool-controls__spacer"></div>
+            <button class="btn btn--primary" onclick="goToStep(3)">Étape suivante <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="step3" class="tool-step" style="display:none;">
+          <div class="tool-panels">
+            <div class="tool-panel">
+              <div class="tool-panel__header">
+                <h4 class="tool-panel__title"><i data-lucide="scissors"></i> Découpage ligne par ligne</h4>
+                <span class="tool-panel__badge" id="sepBadge">,</span>
+              </div>
+              <div class="tool-panel__body" id="separationPanel"></div>
+            </div>
+            <div class="tool-panel">
+              <div class="tool-panel__header"><h4 class="tool-panel__title"><i data-lucide="info"></i> Comment ça marche ?</h4></div>
+              <div class="tool-panel__body">
+                <div class="info-box info-box--info">
+                  <span class="info-box__icon"><i data-lucide="scissors"></i></span>
+                  <p class="info-box__text">Le parseur <strong>coupe au niveau du séparateur</strong>. Chaque morceau = une <strong>cellule</strong>. Les guillemets protègent les valeurs contenant le séparateur.</p>
+                </div>
+                <div class="info-box info-box--warning" style="margin-top: var(--space-3);">
+                  <span class="info-box__icon"><i data-lucide="alert-triangle"></i></span>
+                  <p class="info-box__text"><strong>En France</strong>, le séparateur est souvent le <code>;</code> car la virgule sert de séparateur décimal (ex: 3,50).</p>
+                </div>
+                <div style="margin-top: var(--space-4);">
+                  <p style="font-size: var(--font-caption-size); font-weight: var(--font-weight-medium); color: var(--text-secondary); margin-bottom: var(--space-2);">Changer le séparateur :</p>
+                  <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+                    <button class="btn btn--sm btn--outline sep-btn" data-sep=",">Virgule ,</button>
+                    <button class="btn btn--sm btn--outline sep-btn" data-sep=";">Point-virgule ;</button>
+                    <button class="btn btn--sm btn--outline sep-btn" data-sep="	">Tabulation</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tool-controls">
+            <button class="btn btn--ghost" onclick="goToStep(2)"><i data-lucide="arrow-left"></i> Retour</button>
+            <div class="tool-controls__spacer"></div>
+            <button class="btn btn--primary" onclick="goToStep(4)">Étape suivante <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="step4" class="tool-step" style="display:none;">
+          <div class="tool-panel" style="max-width:100%;">
+            <div class="tool-panel__header">
+              <h4 class="tool-panel__title"><i data-lucide="table"></i> Tableau structuré</h4>
+              <span class="tool-panel__badge" id="rowCountBadge">0 lignes</span>
+            </div>
+            <div class="tool-panel__body csv-table-wrapper" id="tablePanel"></div>
+          </div>
+          <div class="tool-stats" id="toolStats"></div>
+          <div class="tool-controls">
+            <button class="btn btn--ghost" onclick="goToStep(3)"><i data-lucide="arrow-left"></i> Retour</button>
+            <div class="tool-controls__spacer"></div>
+            <button class="btn btn--primary" onclick="goToStep(5)">Statistiques <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div id="step5" class="tool-step" style="display:none;">
+          <div class="tool-panels">
+            <div class="tool-panel">
+              <div class="tool-panel__header"><h4 class="tool-panel__title"><i data-lucide="bar-chart-3"></i> Analyse</h4></div>
+              <div class="tool-panel__body" id="analysisPanel"></div>
+            </div>
+            <div class="tool-panel">
+              <div class="tool-panel__header"><h4 class="tool-panel__title"><i data-lucide="target"></i> Matching des données</h4></div>
+              <div class="tool-panel__body" id="matchingPanel"></div>
+            </div>
+          </div>
+          <div class="tool-controls">
+            <button class="btn btn--ghost" onclick="goToStep(4)"><i data-lucide="arrow-left"></i> Retour</button>
+            <div class="tool-controls__spacer"></div>
+            <button class="btn btn--cta" onclick="resetTool()"><i data-lucide="refresh-cw"></i> Nouveau fichier</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/tool.js"></script>
+</body>
+</html>

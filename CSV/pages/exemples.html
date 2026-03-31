@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemples Concrets — CSV Masterclass</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="icon" href="../assets/icons/icon.svg">
+</head>
+<body>
+
+  <div id="nav-container"></div>
+
+  <main class="main-content">
+    <section class="page-hero">
+      <div class="page-hero__inner anim-fade-in-up">
+        <div class="page-hero__breadcrumb">
+          <a href="../index.html"><i data-lucide="home"></i> Accueil</a>
+          <i data-lucide="chevron-right"></i>
+          <span>Exemples</span>
+        </div>
+        <h1 class="page-hero__title">Exemples concrets de CSV</h1>
+        <p class="page-hero__desc">Différentes structures CSV que vous rencontrerez dans la vie professionnelle — comptabilité, RH, e-commerce, agenda.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__inner">
+        <div class="card-grid card-grid--2">
+
+          <!-- Export comptable -->
+          <div class="card card--accent" data-reveal>
+            <div class="card__icon card__icon--primary"><i data-lucide="receipt"></i></div>
+            <h4 class="card__title">Export comptable (écritures)</h4>
+            <p class="card__text">Les logiciels comptables (EBP, Sage, Ciel) exportent les écritures en CSV pour les transmettre à l'expert-comptable ou les intégrer dans un autre système. Le format respecte le Plan Comptable Général.</p>
+            <div class="code-block" style="margin-top: var(--space-3);"><code><span class="code-header">Date</span><span class="code-sep">;</span><span class="code-header">Journal</span><span class="code-sep">;</span><span class="code-header">Compte</span><span class="code-sep">;</span><span class="code-header">Libellé</span><span class="code-sep">;</span><span class="code-header">Débit</span><span class="code-sep">;</span><span class="code-header">Crédit</span>
+<span class="code-string">01/03/2026</span><span class="code-sep">;</span><span class="code-string">VE</span><span class="code-sep">;</span><span class="code-string">411000</span><span class="code-sep">;</span><span class="code-string">Client Dupont</span><span class="code-sep">;</span><span class="code-string">1200,00</span><span class="code-sep">;</span>
+<span class="code-string">01/03/2026</span><span class="code-sep">;</span><span class="code-string">VE</span><span class="code-sep">;</span><span class="code-string">707000</span><span class="code-sep">;</span><span class="code-string">Vente marchandises</span><span class="code-sep">;</span><span class="code-sep">;</span><span class="code-string">1000,00</span>
+<span class="code-string">01/03/2026</span><span class="code-sep">;</span><span class="code-string">VE</span><span class="code-sep">;</span><span class="code-string">445710</span><span class="code-sep">;</span><span class="code-string">TVA collectée</span><span class="code-sep">;</span><span class="code-sep">;</span><span class="code-string">200,00</span></code></div>
+          </div>
+
+          <!-- Import Google Agenda -->
+          <div class="card card--accent" data-reveal>
+            <div class="card__icon card__icon--accent"><i data-lucide="calendar-plus"></i></div>
+            <h4 class="card__title">Import Google Agenda</h4>
+            <p class="card__text">Google Agenda accepte un CSV avec des colonnes spécifiques (Subject, Start Date, Start Time…) pour importer des événements en masse. Idéal pour planifier une session de formation.</p>
+            <div class="code-block" style="margin-top: var(--space-3);"><code><span class="code-header">Subject</span><span class="code-sep">,</span><span class="code-header">Start Date</span><span class="code-sep">,</span><span class="code-header">Start Time</span><span class="code-sep">,</span><span class="code-header">End Date</span><span class="code-sep">,</span><span class="code-header">End Time</span><span class="code-sep">,</span><span class="code-header">Location</span>
+<span class="code-string">Réunion</span><span class="code-sep">,</span><span class="code-string">2026-04-01</span><span class="code-sep">,</span><span class="code-string">09:00</span><span class="code-sep">,</span><span class="code-string">2026-04-01</span><span class="code-sep">,</span><span class="code-string">10:00</span><span class="code-sep">,</span><span class="code-string">Salle A</span>
+<span class="code-string">Formation</span><span class="code-sep">,</span><span class="code-string">2026-04-01</span><span class="code-sep">,</span><span class="code-string">14:00</span><span class="code-sep">,</span><span class="code-string">2026-04-01</span><span class="code-sep">,</span><span class="code-string">17:00</span><span class="code-sep">,</span><span class="code-string">Salle Info</span></code></div>
+          </div>
+
+          <!-- Gestion RH -->
+          <div class="card card--accent" data-reveal>
+            <div class="card__icon card__icon--secondary"><i data-lucide="briefcase"></i></div>
+            <h4 class="card__title">Gestion RH — Liste salariés</h4>
+            <p class="card__text">Les services RH utilisent le CSV pour échanger les données salariés entre le SIRH, la paie, et les organismes sociaux (URSSAF, mutuelle…). C'est aussi le format de la DSN.</p>
+            <div class="code-block" style="margin-top: var(--space-3);"><code><span class="code-header">Matricule</span><span class="code-sep">;</span><span class="code-header">Nom</span><span class="code-sep">;</span><span class="code-header">Prénom</span><span class="code-sep">;</span><span class="code-header">Poste</span><span class="code-sep">;</span><span class="code-header">Service</span><span class="code-sep">;</span><span class="code-header">Salaire brut</span>
+<span class="code-string">SAL-001</span><span class="code-sep">;</span><span class="code-string">Dupont</span><span class="code-sep">;</span><span class="code-string">Marie</span><span class="code-sep">;</span><span class="code-string">Comptable</span><span class="code-sep">;</span><span class="code-string">Finance</span><span class="code-sep">;</span><span class="code-string">2800,00</span>
+<span class="code-string">SAL-002</span><span class="code-sep">;</span><span class="code-string">Martin</span><span class="code-sep">;</span><span class="code-string">Pierre</span><span class="code-sep">;</span><span class="code-string">Développeur</span><span class="code-sep">;</span><span class="code-string">IT</span><span class="code-sep">;</span><span class="code-string">3200,00</span></code></div>
+          </div>
+
+          <!-- E-commerce -->
+          <div class="card card--accent" data-reveal>
+            <div class="card__icon card__icon--warning"><i data-lucide="shopping-bag"></i></div>
+            <h4 class="card__title">E-commerce — Catalogue produits</h4>
+            <p class="card__text">WooCommerce, Shopify et PrestaShop permettent l'import/export de catalogues produits via CSV. Un fichier peut contenir des milliers de références avec prix, stock et images.</p>
+            <div class="code-block" style="margin-top: var(--space-3);"><code><span class="code-header">SKU</span><span class="code-sep">;</span><span class="code-header">Nom</span><span class="code-sep">;</span><span class="code-header">Prix</span><span class="code-sep">;</span><span class="code-header">Stock</span><span class="code-sep">;</span><span class="code-header">Catégorie</span><span class="code-sep">;</span><span class="code-header">Image URL</span>
+<span class="code-string">WC-001</span><span class="code-sep">;</span><span class="code-string">T-shirt Bio</span><span class="code-sep">;</span><span class="code-string">24,90</span><span class="code-sep">;</span><span class="code-string">500</span><span class="code-sep">;</span><span class="code-string">Vêtements</span><span class="code-sep">;</span><span class="code-string">/img/tshirt.jpg</span>
+<span class="code-string">WC-002</span><span class="code-sep">;</span><span class="code-string">Mug Céramique</span><span class="code-sep">;</span><span class="code-string">12,50</span><span class="code-sep">;</span><span class="code-string">200</span><span class="code-sep">;</span><span class="code-string">Accessoires</span><span class="code-sep">;</span><span class="code-string">/img/mug.jpg</span></code></div>
+          </div>
+
+          <!-- Relevé bancaire -->
+          <div class="card card--accent" data-reveal>
+            <div class="card__icon card__icon--info"><i data-lucide="landmark"></i></div>
+            <h4 class="card__title">Relevé bancaire</h4>
+            <p class="card__text">Les banques fournissent les relevés au format CSV. Le cabinet importe ce fichier dans son logiciel comptable pour générer les journaux de banque et le rapprochement bancaire.</p>
+            <div class="code-block" style="margin-top: var(--space-3);"><code><span class="code-header">Date</span><span class="code-sep">;</span><span class="code-header">Libellé</span><span class="code-sep">;</span><span class="code-header">Montant</span><span class="code-sep">;</span><span class="code-header">Type</span>
+<span class="code-string">01/03/2026</span><span class="code-sep">;</span><span class="code-string">VIR SALAIRE DUPONT</span><span class="code-sep">;</span><span class="code-string">-2800,00</span><span class="code-sep">;</span><span class="code-string">Virement</span>
+<span class="code-string">02/03/2026</span><span class="code-sep">;</span><span class="code-string">CB AMAZON</span><span class="code-sep">;</span><span class="code-string">-45,90</span><span class="code-sep">;</span><span class="code-string">Carte</span>
+<span class="code-string">03/03/2026</span><span class="code-sep">;</span><span class="code-string">REM CHQ 0012345</span><span class="code-sep">;</span><span class="code-string">1500,00</span><span class="code-sep">;</span><span class="code-string">Chèque</span></code></div>
+          </div>
+
+          <!-- Déclaration fiscale -->
+          <div class="card card--accent" data-reveal>
+            <div class="card__icon card__icon--success"><i data-lucide="file-check"></i></div>
+            <h4 class="card__title">Déclaration fiscale (TVA)</h4>
+            <p class="card__text">Pour les déclarations de TVA ou l'impôt sur les sociétés, on exporte des données au format CSV afin de les contrôler avant envoi à l'administration fiscale via les télédéclarations.</p>
+            <div class="code-block" style="margin-top: var(--space-3);"><code><span class="code-header">Période</span><span class="code-sep">;</span><span class="code-header">Base HT</span><span class="code-sep">;</span><span class="code-header">TVA collectée</span><span class="code-sep">;</span><span class="code-header">TVA déductible</span><span class="code-sep">;</span><span class="code-header">TVA nette</span>
+<span class="code-string">Janvier 2026</span><span class="code-sep">;</span><span class="code-string">45000,00</span><span class="code-sep">;</span><span class="code-string">9000,00</span><span class="code-sep">;</span><span class="code-string">6200,00</span><span class="code-sep">;</span><span class="code-string">2800,00</span>
+<span class="code-string">Février 2026</span><span class="code-sep">;</span><span class="code-string">52000,00</span><span class="code-sep">;</span><span class="code-string">10400,00</span><span class="code-sep">;</span><span class="code-string">7100,00</span><span class="code-sep">;</span><span class="code-string">3300,00</span></code></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initShared('exemples', '../'));</script>
+</body>
+</html>

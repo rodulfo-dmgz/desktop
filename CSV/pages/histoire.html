@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histoire du CSV — CSV Masterclass</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="icon" href="../assets/icons/icon.svg">
+</head>
+<body>
+
+  <div id="nav-container"></div>
+
+  <main class="main-content">
+    <section class="page-hero">
+      <div class="page-hero__inner anim-fade-in-up">
+        <div class="page-hero__breadcrumb">
+          <a href="../index.html"><i data-lucide="home"></i> Accueil</a>
+          <i data-lucide="chevron-right"></i>
+          <span>Histoire du CSV</span>
+        </div>
+        <h1 class="page-hero__title">Histoire du format CSV</h1>
+        <p class="page-hero__desc">De l'informatique primitive des années 1970 au standard de facto mondial — retour sur un format qui a traversé un demi-siècle sans prendre une ride.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__inner prose" data-reveal>
+
+        <h2>Genèse : pourquoi le CSV a-t-il été créé ?</h2>
+        <p>Au début des années 1970, chaque logiciel informatique utilisait son propre format binaire pour stocker les données. Il n'existait aucun moyen simple d'échanger des informations entre deux programmes différents. Le besoin était clair : un format <strong>texte, lisible par tous, facile à générer et à parser</strong>.</p>
+        <p>La virgule (ou le point-virgule selon les paramètres régionaux) a été choisie comme séparateur car elle était rarement utilisée dans les données textuelles courantes. Ce choix pragmatique a donné naissance au format <strong>Comma-Separated Values</strong>.</p>
+
+        <div class="info-box info-box--info">
+          <span class="info-box__icon"><i data-lucide="info"></i></span>
+          <p class="info-box__text">Le CSV n'a jamais été inventé par une seule personne ou une seule entreprise. Il est apparu de manière organique, comme un consensus entre développeurs qui avaient besoin d'interopérabilité.</p>
+        </div>
+
+        <h2>Chronologie du CSV</h2>
+
+        <div class="timeline">
+          <div class="timeline__item" data-reveal>
+            <span class="timeline__dot"></span>
+            <div class="timeline__year">~1972</div>
+            <h3 class="timeline__title">Premières traces</h3>
+            <p class="timeline__text">Les premières utilisations documentées de fichiers texte à valeurs séparées remontent au début des années 1970, sur les mainframes IBM. Les programmes Fortran et COBOL utilisaient des fichiers texte délimités pour échanger des données entre systèmes.</p>
+          </div>
+
+          <div class="timeline__item" data-reveal>
+            <span class="timeline__dot"></span>
+            <div class="timeline__year">1979</div>
+            <h3 class="timeline__title">VisiCalc — le premier tableur</h3>
+            <p class="timeline__text">VisiCalc, développé par Dan Bricklin et Bob Frankston pour l'Apple II, popularise l'usage des fichiers texte délimités. C'est le premier logiciel à permettre l'import/export de données tabulaires sous forme de texte — le CSV avant le CSV.</p>
+          </div>
+
+          <div class="timeline__item" data-reveal>
+            <span class="timeline__dot"></span>
+            <div class="timeline__year">1983</div>
+            <h3 class="timeline__title">Lotus 1-2-3</h3>
+            <p class="timeline__text">Lotus 1-2-3 domine le marché des tableurs sur PC et adopte le CSV comme format d'échange. Son succès commercial massif fait du CSV un standard de facto dans le monde de l'entreprise. Les cabinets comptables commencent à l'utiliser pour les échanges avec leurs clients.</p>
+          </div>
+
+          <div class="timeline__item" data-reveal>
+            <span class="timeline__dot"></span>
+            <div class="timeline__year">1987</div>
+            <h3 class="timeline__title">Microsoft Excel</h3>
+            <p class="timeline__text">Excel arrive sur Windows et intègre nativement le support CSV. Le format devient incontournable : chaque logiciel d'entreprise, chaque base de données, chaque application de gestion propose désormais l'import et l'export CSV.</p>
+          </div>
+
+          <div class="timeline__item" data-reveal>
+            <span class="timeline__dot"></span>
+            <div class="timeline__year">2005</div>
+            <h3 class="timeline__title">RFC 4180 — tentative de normalisation</h3>
+            <p class="timeline__text">L'IETF publie la RFC 4180 qui tente de formaliser le format CSV. Elle définit les règles de base : séparateur virgule, guillemets pour encadrer les valeurs contenant des virgules, double guillemet pour les guillemets littéraux. Cette RFC reste une référence, même si elle n'est pas toujours respectée.</p>
+          </div>
+
+          <div class="timeline__item" data-reveal>
+            <span class="timeline__dot"></span>
+            <div class="timeline__year">2010+</div>
+            <h3 class="timeline__title">L'ère du Big Data et de l'Open Data</h3>
+            <p class="timeline__text">Le mouvement Open Data propulse le CSV sur le devant de la scène. Les gouvernements et administrations publient des jeux de données ouverts au format CSV. En France, data.gouv.fr utilise massivement le CSV. Les outils de data science (Python/Pandas, R) en font leur format d'entrée privilégié.</p>
+          </div>
+
+          <div class="timeline__item" data-reveal>
+            <span class="timeline__dot"></span>
+            <div class="timeline__year">2026</div>
+            <h3 class="timeline__title">Toujours vivant</h3>
+            <p class="timeline__text">Plus de 50 ans après sa naissance, le CSV reste le standard de facto pour l'échange de données tabulaires. Les DSN (Déclarations Sociales Nominatives), les déclarations fiscales, les imports bancaires, les catalogues e-commerce — tout passe encore par le CSV. Aucun format concurrent n'a réussi à le détrôner pour les échanges simples.</p>
+          </div>
+        </div>
+
+        <h2>Pourquoi le CSV a-t-il survécu à tout ?</h2>
+        <p>Trois raisons fondamentales expliquent la longévité exceptionnelle du CSV :</p>
+        <ul>
+          <li><i data-lucide="arrow-right"></i><strong>Simplicité absolue :</strong> n'importe qui peut lire et écrire un CSV avec un Bloc-notes. Aucune formation technique requise pour comprendre la structure.</li>
+          <li><i data-lucide="arrow-right"></i><strong>Absence de dépendance :</strong> le CSV ne nécessite aucun logiciel propriétaire, aucune licence, aucune bibliothèque spéciale. Un fichier texte suffit.</li>
+          <li><i data-lucide="arrow-right"></i><strong>Consensus universel :</strong> chaque système, chaque langage de programmation, chaque logiciel métier supporte le CSV. C'est le plus petit dénominateur commun de l'échange de données.</li>
+        </ul>
+
+        <div class="info-box info-box--tip">
+          <span class="info-box__icon"><i data-lucide="lightbulb"></i></span>
+          <p class="info-box__text">Le CSV est à l'échange de données ce que le PDF est au document imprimable : un format que tout le monde comprend, que tout le monde utilise, et que personne n'a réussi à remplacer pour son usage de base.</p>
+        </div>
+
+        <h2>Le CSV dans la comptabilité française</h2>
+        <p>En France, le CSV occupe une place centrale dans la chaîne comptable et fiscale :</p>
+        <ul>
+          <li><i data-lucide="arrow-right"></i>Les <strong>banques</strong> fournissent les relevés au format CSV pour l'import dans les logiciels comptables</li>
+          <li><i data-lucide="arrow-right"></i>Les <strong>logiciels de paie</strong> génèrent des fichiers CSV conformes aux normes URSSAF pour la DSN</li>
+          <li><i data-lucide="arrow-right"></i>Les <strong>déclarations de TVA</strong> et l'impôt sur les sociétés passent par des exports CSV avant télédéclaration</li>
+          <li><i data-lucide="arrow-right"></i>Le <strong>rapprochement bancaire</strong> se fait en croisant deux CSV (relevé bancaire + écritures comptables) avec des formules RECHERCHEV ou XLOOKUP</li>
+        </ul>
+        <p>Pour un stagiaire en comptabilité, maîtriser le CSV signifie <strong>gagner en efficacité</strong> (moins de saisie manuelle), <strong>dialoguer avec les outils métier</strong> et <strong>montrer sa rigueur</strong> en sachant diagnostiquer un fichier mal formé.</p>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="../js/shared.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initShared('histoire', '../'));</script>
+</body>
+</html>

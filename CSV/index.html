@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masterclass CSV — Comprendre, créer et maîtriser le format CSV. Cours interactif avec outil de visualisation.">
+  <title>CSV Masterclass — Comprendre le format CSV</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="assets/icons/icon.svg">
+</head>
+<body>
+
+  <div id="nav-container"></div>
+
+  <main class="main-content">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__content anim-fade-in-up">
+          <span class="hero__badge"><i data-lucide="graduation-cap"></i> Formation complète</span>
+          <h1 class="hero__title">Maîtrisez le format<br><span>.CSV</span></h1>
+          <p class="hero__desc">Le CSV est le format universel d'échange de données. Apprenez à le comprendre, le créer, le manipuler — et découvrez pourquoi il est partout.</p>
+          <div class="hero__actions">
+            <a href="pages/cours.html" class="btn btn--cta btn--lg"><i data-lucide="play"></i> Commencer le cours</a>
+            <a href="pages/outil.html" class="btn btn--outline btn--lg"><i data-lucide="microscope"></i> Tester l'outil</a>
+          </div>
+          <div class="hero__stats">
+            <div>
+              <div class="hero__stat-value">1972</div>
+              <div class="hero__stat-label">Année de création</div>
+            </div>
+            <div>
+              <div class="hero__stat-value">100%</div>
+              <div class="hero__stat-label">Texte brut</div>
+            </div>
+            <div>
+              <div class="hero__stat-value">&infin;</div>
+              <div class="hero__stat-label">Compatibilité</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__visual anim-fade-in-up anim-delay-2">
+          <div class="csv-preview">
+            <div class="csv-preview__toolbar">
+              <span class="csv-preview__dot csv-preview__dot--red"></span>
+              <span class="csv-preview__dot csv-preview__dot--yellow"></span>
+              <span class="csv-preview__dot csv-preview__dot--green"></span>
+              <span class="csv-preview__filename"><i data-lucide="file-text"></i> contacts.csv</span>
+            </div>
+            <div class="csv-preview__body">
+              <pre class="csv-preview__raw"><span class="csv-header-text">Nom</span><span class="csv-sep">,</span><span class="csv-header-text">Prénom</span><span class="csv-sep">,</span><span class="csv-header-text">Email</span><span class="csv-sep">,</span><span class="csv-header-text">Ville</span>
+<span class="csv-value">Dupont</span><span class="csv-sep">,</span><span class="csv-value">Marie</span><span class="csv-sep">,</span><span class="csv-value">marie@email.fr</span><span class="csv-sep">,</span><span class="csv-value">Montpellier</span>
+<span class="csv-value">Martin</span><span class="csv-sep">,</span><span class="csv-value">Pierre</span><span class="csv-sep">,</span><span class="csv-value">pierre@email.fr</span><span class="csv-sep">,</span><span class="csv-value">Lyon</span>
+<span class="csv-quoted">"Leroy, Jean"</span><span class="csv-sep">,</span><span class="csv-value">Jean</span><span class="csv-sep">,</span><span class="csv-value">jean@pro.fr</span><span class="csv-sep">,</span><span class="csv-value">Paris</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION CARDS -->
+    <section class="section">
+      <div class="section__inner">
+        <div class="section__header" data-reveal>
+          <span class="section__badge"><i data-lucide="compass"></i> Explorer</span>
+          <h2 class="section__title">Parcourez la formation</h2>
+          <p class="section__subtitle">Chaque module est conçu pour être autonome. Commencez où vous voulez.</p>
+        </div>
+
+        <div class="nav-cards" data-reveal>
+          <a href="pages/cours.html" class="nav-card">
+            <div class="nav-card__icon" style="background: var(--action-primary-subtle); color: var(--action-primary);"><i data-lucide="book-open"></i></div>
+            <h3 class="nav-card__title">Le Cours Complet</h3>
+            <p class="nav-card__desc">7 chapitres pour tout comprendre : définition, structure, création, pièges, comparaison avec les bases de données.</p>
+            <span class="nav-card__link"><i data-lucide="arrow-right"></i> Accéder au cours</span>
+          </a>
+
+          <a href="pages/histoire.html" class="nav-card">
+            <div class="nav-card__icon" style="background: var(--semantic-warning-bg); color: var(--semantic-warning);"><i data-lucide="history"></i></div>
+            <h3 class="nav-card__title">Histoire du CSV</h3>
+            <p class="nav-card__desc">De 1972 à aujourd'hui : la genèse du format, VisiCalc, Lotus 1-2-3, et pourquoi le CSV a survécu à tout.</p>
+            <span class="nav-card__link"><i data-lucide="arrow-right"></i> Découvrir l'histoire</span>
+          </a>
+
+          <a href="pages/outil.html" class="nav-card">
+            <div class="nav-card__icon" style="background: var(--action-cta-soft); color: var(--action-cta);"><i data-lucide="microscope"></i></div>
+            <h3 class="nav-card__title">Outil Interactif</h3>
+            <p class="nav-card__desc">Déposez un fichier CSV et visualisez le parsing pas à pas : texte brut, séparation, tableau, analyse des données.</p>
+            <span class="nav-card__link"><i data-lucide="arrow-right"></i> Lancer l'outil</span>
+          </a>
+
+          <a href="pages/apps.html" class="nav-card">
+            <div class="nav-card__icon" style="background: var(--semantic-info-bg); color: var(--semantic-info);"><i data-lucide="puzzle"></i></div>
+            <h3 class="nav-card__title">Applications Compatibles</h3>
+            <p class="nav-card__desc">Google Agenda, Sheets, LibreOffice, Thunderbird, Notion, Mailchimp — toutes les apps qui parlent CSV.</p>
+            <span class="nav-card__link"><i data-lucide="arrow-right"></i> Voir les applications</span>
+          </a>
+
+          <a href="pages/exemples.html" class="nav-card">
+            <div class="nav-card__icon" style="background: var(--action-secondary-subtle); color: var(--action-secondary);"><i data-lucide="flask-conical"></i></div>
+            <h3 class="nav-card__title">Exemples Concrets</h3>
+            <p class="nav-card__desc">Comptabilité, RH, e-commerce, agenda — des fichiers CSV réels que vous rencontrerez en entreprise.</p>
+            <span class="nav-card__link"><i data-lucide="arrow-right"></i> Explorer les exemples</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="js/shared.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initShared('home', ''));</script>
+</body>
+</html>

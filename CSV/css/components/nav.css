@@ -1,0 +1,132 @@
+/**
+ * CSV MASTERCLASS — Navigation
+ */
+
+@layer components {
+
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    border-bottom: var(--border-width-1) solid var(--border-light);
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  html.dark .topnav { background: rgba(15, 23, 42, 0.88); }
+
+  .topnav__inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-3) var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .topnav__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-heading);
+    font-size: var(--font-h5-size);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .topnav__brand img {
+    height: 32px;
+    width: auto;
+  }
+
+  .topnav__links {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .topnav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--font-body2-size);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .topnav__link .lucide { width: 15px; height: 15px; }
+
+  .topnav__link:hover,
+  .topnav__link.active {
+    background: var(--action-primary-subtle);
+    color: var(--action-primary);
+  }
+
+  .topnav__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .topnav__hamburger {
+    display: none;
+  }
+
+  /* ── Mobile menu ── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-modal);
+    background: var(--surface-base);
+    padding: var(--space-6);
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-menu__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--font-body1-size);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    transition: background var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .mobile-menu__link .lucide { width: 20px; height: 20px; color: var(--action-primary); }
+
+  .mobile-menu__link:hover { background: var(--action-primary-subtle); }
+
+  @media (max-width: 768px) {
+    .topnav__links { display: none; }
+    .topnav__hamburger { display: flex; }
+    .topnav__inner { padding: var(--space-3) var(--space-4); }
+  }
+}
